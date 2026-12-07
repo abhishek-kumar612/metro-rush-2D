@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#141720" />
+    <meta
+      name="description"
+      content="Race the sunset lines of Metro Rush 2D, an original three-lane arcade runner."
+    />
+    <title>Metro Rush 2D · Metro Arcade</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" as="image" href="assets/metro-cover.webp" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="./" aria-label="Metro Arcade home"
+          ><span class="mark"></span>METRO<span class="yellow">ARCADE</span></a
+        >
+        <div class="header-tools">
+          <span class="resource" id="best"></span
+          ><span class="resource" id="wallet"></span><i></i
+          ><button class="tool" data-act="mute" aria-label="Mute audio"></button
+          ><button
+            class="tool expand"
+            data-act="expand"
+            aria-label="Enter fullscreen"
+          ></button
+          ><button
+            class="tool"
+            data-act="Settings"
+            aria-label="Settings"
+          ></button>
+        </div>
+      </div>
+    </header>
+    <main id="home">
+      <section class="hero" aria-label="Metro Rush 2D">
+        <div class="hero-content">
+          <div class="route"><b>01</b> DOWNTOWN LINE</div>
+          <h1>
+            <span>METRO</span><span>RUSH <small>2D</small></span>
+          </h1>
+          <p>Dodge trains. Collect coins. Own the rails.</p>
+          <button class="primary launch" data-act="play">
+            <span class="playIcon"></span>PLAY NOW
+          </button>
+        </div>
+        <div class="location"><span id="pin"></span> Downtown Metro</div>
+      </section>
+      <section class="hub">
+        <div class="section-title">
+          <span class="slashes">///</span>
+          <h2>RUNNER HUB</h2>
+          <i></i>
+        </div>
+        <nav id="tiles" aria-label="Runner hub"></nav>
+      </section>
+      <div class="controls">
+        <strong id="keyboard"></strong><b>CONTROLS</b
+        ><span><kbd>←</kbd><kbd>→</kbd> Move</span><span><kbd>↑</kbd> Jump</span
+        ><span><kbd>↓</kbd> Slide</span><span><kbd>Esc</kbd> Pause</span
+        ><button data-act="Controls">Full guide ↗</button>
+      </div>
+    </main>
+    <div id="arena" hidden>
+      <div id="playfield">
+        <div id="canvas"></div>
+        <div id="hud"></div>
+        <div id="announcement" aria-live="polite"></div>
+        <div id="lesson"></div>
+      </div>
+    </div>
+    <dialog id="modal"><div id="panel"></div></dialog>
+    <div id="toast" role="status"></div>
+    <div id="loading">
+      <div class="loader">
+        <b>METRO RUSH <em>2D</em></b
+        ><progress max="100" value="0"></progress
+        ><span>Loading the line · 0%</span>
+      </div>
+    </div>
+    <script
+      src="assets/phaser.min.js"
+      onerror="document.querySelector('.loader span').innerHTML='Game engine unavailable. &lt;a href=&quot;./&quot;&gt;Retry&lt;/a&gt;'"
+    ></script>
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
